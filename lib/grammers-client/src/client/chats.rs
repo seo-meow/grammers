@@ -848,11 +848,16 @@ impl Client {
                 caused_by: None,
             })
         })?;
-        Ok(updates_to_chat(
-            Some(chat.id),
-            self.invoke(&tl::functions::channels::JoinChannel { channel })
-                .await?,
-        ))
+        // Since layer 227  returns
+        match self
+            .invoke(&tl::functions::channels::JoinChannel { channel })
+            .await?
+        {
+            tl::enums::messages::ChatInviteJoinResult::Ok(ok) => {
+                Ok(updates_to_chat(Some(chat.id), ok.updates))
+            }
+            tl::enums::messages::ChatInviteJoinResult::WebView(_) => Ok(None),
+        }
     }
 
     /// Send a message action (such as typing, uploading photo, or viewing an emoji interaction)

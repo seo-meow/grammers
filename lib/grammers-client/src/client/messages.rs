@@ -510,12 +510,18 @@ impl Client {
         let entities = parse_mention_entities(self, message.entities.clone());
         let updates = if let Some(media) = message.media.clone() {
             self.invoke(&tl::functions::messages::SendMedia {
+                schedule_repeat_period: None,
+                allow_paid_stars: None,
+                suggested_post: None,
                 silent: message.silent,
                 background: message.background,
                 clear_draft: message.clear_draft,
                 peer: chat.to_input_peer(),
                 reply_to: message.reply_to.map(|reply_to_msg_id| {
                     tl::types::InputReplyToMessage {
+                        monoforum_peer_id: None,
+                        todo_item_id: None,
+                        poll_option: None,
                         reply_to_msg_id,
                         top_msg_id: None,
                         reply_to_peer_id: None,
@@ -542,6 +548,10 @@ impl Client {
             .await
         } else {
             self.invoke(&tl::functions::messages::SendMessage {
+                schedule_repeat_period: None,
+                allow_paid_stars: None,
+                suggested_post: None,
+                rich_message: None,
                 no_webpage: !message.link_preview,
                 silent: message.silent,
                 background: message.background,
@@ -549,6 +559,9 @@ impl Client {
                 peer: chat.to_input_peer(),
                 reply_to: message.reply_to.map(|reply_to_msg_id| {
                     tl::types::InputReplyToMessage {
+                        monoforum_peer_id: None,
+                        todo_item_id: None,
+                        poll_option: None,
                         reply_to_msg_id,
                         top_msg_id: None,
                         reply_to_peer_id: None,
@@ -666,12 +679,16 @@ impl Client {
 
         let updates = self
             .invoke(&tl::functions::messages::SendMultiMedia {
+                allow_paid_stars: None,
                 silent: false,
                 background: false,
                 clear_draft: false,
                 peer: chat.to_input_peer(),
                 reply_to: first_media.reply_to.map(|reply_to_msg_id| {
                     tl::types::InputReplyToMessage {
+                        monoforum_peer_id: None,
+                        todo_item_id: None,
+                        poll_option: None,
                         reply_to_msg_id,
                         top_msg_id: None,
                         reply_to_peer_id: None,
@@ -738,6 +755,8 @@ impl Client {
         let new_message = new_message.into();
         let entities = parse_mention_entities(self, new_message.entities);
         self.invoke(&tl::functions::messages::EditMessage {
+            schedule_repeat_period: None,
+            rich_message: None,
             no_webpage: !new_message.link_preview,
             invert_media: new_message.invert_media,
             peer: chat.into().to_input_peer(),
@@ -839,6 +858,11 @@ impl Client {
     ) -> Result<Vec<Option<Message>>, InvocationError> {
         // TODO let user customize more options
         let request = tl::functions::messages::ForwardMessages {
+            reply_to: None,
+            schedule_repeat_period: None,
+            effect: None,
+            allow_paid_stars: None,
+            suggested_post: None,
             silent: false,
             background: false,
             with_my_score: false,
@@ -1179,6 +1203,7 @@ impl Client {
         chat: C,
     ) -> Result<(), InvocationError> {
         self.invoke(&tl::functions::messages::UnpinAllMessages {
+            saved_peer_id: None,
             peer: chat.into().to_input_peer(),
             top_msg_id: None,
         })

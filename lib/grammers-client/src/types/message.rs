@@ -24,6 +24,15 @@ use types::Chat;
 use std::{io, path::Path};
 
 pub(crate) const EMPTY_MESSAGE: tl::types::Message = tl::types::Message {
+    paid_suggested_post_stars: false,
+    paid_suggested_post_ton: false,
+    from_rank: None,
+    guestchat_via_from: None,
+    paid_message_stars: None,
+    suggested_post: None,
+    schedule_repeat_period: None,
+    summary_from_language: None,
+    rich_message: None,
     out: false,
     mentioned: false,
     media_unread: false,
@@ -104,6 +113,15 @@ impl Message {
             }),
             tl::enums::Message::Service(msg) => Some(Message {
                 raw: tl::types::Message {
+                    paid_suggested_post_stars: false,
+                    paid_suggested_post_ton: false,
+                    from_rank: None,
+                    guestchat_via_from: None,
+                    paid_message_stars: None,
+                    suggested_post: None,
+                    schedule_repeat_period: None,
+                    summary_from_language: None,
+                    rich_message: None,
                     out: msg.out,
                     mentioned: msg.mentioned,
                     media_unread: msg.media_unread,
@@ -160,6 +178,15 @@ impl Message {
     ) -> Self {
         Self {
             raw: tl::types::Message {
+                paid_suggested_post_stars: false,
+                paid_suggested_post_ton: false,
+                from_rank: None,
+                guestchat_via_from: None,
+                paid_message_stars: None,
+                suggested_post: None,
+                schedule_repeat_period: None,
+                summary_from_language: None,
+                rich_message: None,
                 out: updates.out,
                 mentioned: false,
                 media_unread: false,
@@ -181,6 +208,9 @@ impl Message {
                 via_bot_id: None,
                 reply_to: input.reply_to.map(|reply_to_msg_id| {
                     tl::types::MessageReplyHeader {
+                        reply_to_ephemeral: false,
+                        todo_item_id: None,
+                        poll_option: None,
                         reply_to_scheduled: false,
                         forum_topic: false,
                         quote: false,

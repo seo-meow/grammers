@@ -357,8 +357,8 @@ impl ChatHashCache {
                 U::RecentReactions => true,
                 U::MoveStickerSetToTop(_) => true,
                 U::MessageExtendedMedia(u) => self.has_peer(&u.peer),
-                U::ChannelPinnedTopic(u) => self.has(u.channel_id),
-                U::ChannelPinnedTopics(u) => self.has(u.channel_id),
+                U::PinnedForumTopic(u) => self.has_peer(&u.peer),
+                U::PinnedForumTopics(u) => self.has_peer(&u.peer),
                 U::User(u) => self.has(u.user_id),
                 U::AutoSaveSettings => true,
                 U::Story(u) => self.has_peer(&u.peer),
@@ -387,7 +387,6 @@ impl ChatHashCache {
                 U::BotBusinessConnect(u) => match &u.connection {
                     tl::enums::BotBusinessConnection::Connection(con) => self.has(con.user_id),
                 },
-                U::BroadcastRevenueTransactions(u) => self.has_peer(&u.peer),
                 U::StarsBalance(_) => true,
                 U::BusinessBotCallbackQuery(u) => {
                     self.has(u.user_id) && self.extend_from_message(&u.message)
@@ -395,6 +394,8 @@ impl ChatHashCache {
                 U::StarsRevenueStatus(u) => self.has_peer(&u.peer),
                 U::BotPurchasedPaidMedia(u) => self.has(u.user_id),
                 U::PaidReactionPrivacy(_) => true, // paidReactionPrivacyPeer is already InputPeer
+                // Updates added after layer 199 (layer 227 bump): no peer check
+                _ => true,
             },
             // Telegram should be including all the peers referenced in the updates in
             // `.users` and `.chats`, so no instrospection is done (unlike for `UpdateShort`).
@@ -594,6 +595,8 @@ impl ChatHashCache {
                             c.peer.as_ref().map(|p| self.has_peer(p)).unwrap_or(true)
                                 && c.from_id.as_ref().map(|p| self.has_peer(p)).unwrap_or(true)
                         }
+                        // Actions added after layer 199 (layer 227 bump): no peer check
+                        _ => true,
                     }
             }
         }

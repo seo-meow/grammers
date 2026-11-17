@@ -29,6 +29,7 @@ impl InlineResult {
     pub async fn send<C: Into<PackedChat>>(&self, chat: C) -> Result<(), InvocationError> {
         self.client
             .invoke(&tl::functions::messages::SendInlineBotResult {
+                allow_paid_stars: None,
                 silent: false,
                 background: false,
                 clear_draft: false,
@@ -176,6 +177,7 @@ impl Client {
             let dc_id = message_id.dc_id();
             self.invoke_in_dc(
                 &tl::functions::messages::EditInlineBotMessage {
+                    rich_message: None,
                     id: message_id,
                     message: Some(message.text),
                     media: message.media,
@@ -189,6 +191,7 @@ impl Client {
             .await
         } else {
             self.invoke(&tl::functions::messages::EditInlineBotMessage {
+                rich_message: None,
                 id: message_id,
                 message: Some(message.text),
                 media: message.media,

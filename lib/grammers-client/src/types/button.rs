@@ -40,6 +40,7 @@ pub struct Keyboard {
 pub fn inline<T: Into<String>, B: Into<Vec<u8>>>(text: T, bytes: B) -> Inline {
     Inline {
         raw: tl::types::KeyboardButtonCallback {
+            style: None,
             text: text.into(),
             data: bytes.into(),
             requires_password: false,
@@ -55,6 +56,7 @@ pub fn inline<T: Into<String>, B: Into<Vec<u8>>>(text: T, bytes: B) -> Inline {
 pub fn switch_inline<T: Into<String>, Q: Into<String>>(text: T, query: Q) -> Inline {
     Inline {
         raw: tl::types::KeyboardButtonSwitchInline {
+            style: None,
             text: text.into(),
             query: query.into(),
             same_peer: true,
@@ -72,6 +74,7 @@ pub fn switch_inline<T: Into<String>, Q: Into<String>>(text: T, query: Q) -> Inl
 pub fn switch_inline_elsewhere<T: Into<String>, Q: Into<String>>(text: T, query: Q) -> Inline {
     Inline {
         raw: tl::types::KeyboardButtonSwitchInline {
+            style: None,
             text: text.into(),
             query: query.into(),
             same_peer: false,
@@ -88,6 +91,7 @@ pub fn switch_inline_elsewhere<T: Into<String>, Q: Into<String>>(text: T, query:
 pub fn url<T: Into<String>, U: Into<String>>(text: T, url: U) -> Inline {
     Inline {
         raw: tl::types::KeyboardButtonUrl {
+            style: None,
             text: text.into(),
             url: url.into(),
         }
@@ -99,6 +103,7 @@ pub fn url<T: Into<String>, U: Into<String>>(text: T, url: U) -> Inline {
 pub fn webview<T: Into<String>, U: Into<String>>(text: T, url: U) -> Inline {
     Inline {
         raw: tl::types::KeyboardButtonWebView {
+            style: None,
             text: text.into(),
             url: url.into(),
         }
@@ -111,21 +116,33 @@ pub fn webview<T: Into<String>, U: Into<String>>(text: T, url: U) -> Inline {
 /// When pressed, the button's text will be sent as a normal message, as if the user had typed it.
 pub fn text<T: Into<String>>(text: T) -> Keyboard {
     Keyboard {
-        raw: tl::types::KeyboardButton { text: text.into() }.into(),
+        raw: tl::types::KeyboardButton {
+            style: None,
+            text: text.into(),
+        }
+        .into(),
     }
 }
 
 /// A keyboard button to request the user's contact information (including the phone).
 pub fn request_phone<T: Into<String>>(text: T) -> Keyboard {
     Keyboard {
-        raw: tl::types::KeyboardButtonRequestPhone { text: text.into() }.into(),
+        raw: tl::types::KeyboardButtonRequestPhone {
+            style: None,
+            text: text.into(),
+        }
+        .into(),
     }
 }
 
 /// A keyboard button to request the user's current geo-location.
 pub fn request_geo<T: Into<String>>(text: T) -> Keyboard {
     Keyboard {
-        raw: tl::types::KeyboardButtonRequestGeoLocation { text: text.into() }.into(),
+        raw: tl::types::KeyboardButtonRequestGeoLocation {
+            style: None,
+            text: text.into(),
+        }
+        .into(),
     }
 }
 
@@ -135,6 +152,7 @@ pub fn request_geo<T: Into<String>>(text: T) -> Keyboard {
 pub fn request_poll<T: Into<String>>(text: T) -> Keyboard {
     Keyboard {
         raw: tl::types::KeyboardButtonRequestPoll {
+            style: None,
             text: text.into(),
             quiz: None,
         }
@@ -148,6 +166,7 @@ pub fn request_poll<T: Into<String>>(text: T) -> Keyboard {
 pub fn request_quiz<T: Into<String>>(text: T) -> Keyboard {
     Keyboard {
         raw: tl::types::KeyboardButtonRequestPoll {
+            style: None,
             text: text.into(),
             quiz: Some(true),
         }

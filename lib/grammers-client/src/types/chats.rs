@@ -42,7 +42,7 @@ impl AdminRightsBuilderInner {
                     channel: chan,
                     user_id: self.user.clone(),
                     admin_rights: tl::enums::ChatAdminRights::Rights(self.rights.clone()),
-                    rank: self.rank.clone(),
+                    rank: Some(self.rank.clone()),
                 })
                 .await
                 .map(drop)
@@ -119,6 +119,8 @@ impl<F: Future<Output = BuilderRes>> AdminRightsBuilder<F> {
                 user: user.to_input_user_lossy(),
                 rank: "".into(),
                 rights: tl::types::ChatAdminRights {
+                    manage_direct_messages: false,
+                    manage_ranks: false,
                     anonymous: false,
                     change_info: false,
                     post_messages: false,
@@ -191,6 +193,8 @@ impl<F: Future<Output = BuilderRes>> AdminRightsBuilder<F> {
                     && participant.user.id() == uid
                 {
                     s.rights = tl::types::ChatAdminRights {
+                        manage_direct_messages: false,
+                        manage_ranks: false,
                         change_info: true,
                         post_messages: true,
                         edit_messages: false,
@@ -395,6 +399,8 @@ impl<F: Future<Output = BuilderRes>> BannedRightsBuilder<F> {
                 peer: user.to_input_peer(),
                 user: user.to_input_user_lossy(),
                 rights: tl::types::ChatBannedRights {
+                    edit_rank: false,
+                    send_reactions: false,
                     view_messages: false,
                     send_messages: false,
                     send_media: false,

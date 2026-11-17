@@ -96,6 +96,15 @@ pub(super) fn update_short_message(
                 effect: None,
                 factcheck: None,
                 report_delivery_until_date: None,
+                paid_suggested_post_stars: false,
+                paid_suggested_post_ton: false,
+                from_rank: None,
+                guestchat_via_from: None,
+                paid_message_stars: None,
+                suggested_post: None,
+                schedule_repeat_period: None,
+                summary_from_language: None,
+                rich_message: None,
             }
             .into(),
             pts: short.pts,
@@ -160,6 +169,15 @@ pub(super) fn update_short_chat_message(
                 effect: None,
                 factcheck: None,
                 report_delivery_until_date: None,
+                paid_suggested_post_stars: false,
+                paid_suggested_post_ton: false,
+                from_rank: None,
+                guestchat_via_from: None,
+                paid_message_stars: None,
+                suggested_post: None,
+                schedule_repeat_period: None,
+                summary_from_language: None,
+                rich_message: None,
             }
             .into(),
             pts: short.pts,
@@ -481,8 +499,8 @@ impl PtsInfo {
             RecentReactions => None,
             MoveStickerSetToTop(_) => None,
             MessageExtendedMedia(_) => None,
-            ChannelPinnedTopic(_) => None,
-            ChannelPinnedTopics(_) => None,
+            PinnedForumTopic(_) => None,
+            PinnedForumTopics(_) => None,
             User(_) => None,
             AutoSaveSettings => None,
             Story(_) => None,
@@ -533,7 +551,6 @@ impl PtsInfo {
                 pts_count: u.messages.len() as i32,
                 entry: Entry::SecretChats,
             }),
-            BroadcastRevenueTransactions(_) => None,
             StarsBalance(_) => None,
             BusinessBotCallbackQuery(_) => None,
             StarsRevenueStatus(_) => None,
@@ -543,6 +560,9 @@ impl PtsInfo {
                 entry: Entry::SecretChats,
             }),
             PaidReactionPrivacy(_) => None,
+            // Updates added after layer 199 (layer 227 bump). The two with qts
+            // (BotGuestChatQuery, ManagedBot) only reach bots.
+            _ => None,
         }
         .filter(|info| info.pts != NO_PTS)
     }

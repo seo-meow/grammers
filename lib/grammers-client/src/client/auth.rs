@@ -228,6 +228,7 @@ impl Client {
             Ok(x) => match x {
                 SC::Code(code) => code,
                 SC::Success(_) => panic!("should not have logged in yet"),
+                SC::PaymentRequired(_) => return Err(payment_required().into()),
             },
             Err(InvocationError::Rpc(err)) if err.code == 303 => {
                 // Since we are not logged in (we're literally requesting for
@@ -247,6 +248,7 @@ impl Client {
                 match self.invoke(&request).await? {
                     SC::Code(code) => code,
                     SC::Success(_) => panic!("should not have logged in yet"),
+                    SC::PaymentRequired(_) => return Err(payment_required().into()),
                 }
             }
             Err(e) => return Err(e.into()),
@@ -467,4 +469,14 @@ impl Client {
         let _res = self.invoke(&tl::functions::auth::LogOut {}).await;
         panic!("disconnect now only works via dropping");
     }
+}
+
+///  (layer 227): the login code is only sent after a purchase.
+fn payment_required() -> InvocationError {
+    InvocationError::Rpc(grammers_mtsender::RpcError {
+        code: 400,
+        name: "PAYMENT_REQUIRED".to_owned(),
+        value: None,
+        caused_by: None,
+    })
 }

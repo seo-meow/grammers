@@ -80,6 +80,12 @@ impl User {
     pub(crate) fn empty_with_hash_and_bot(id: i64, access_hash: Option<i64>, bot: bool) -> Self {
         Self {
             raw: tl::enums::User::User(tl::types::User {
+                bot_forum_view: false,
+                bot_forum_can_manage_topics: false,
+                bot_can_manage_bots: false,
+                bot_guestchat: false,
+                bot_guard: false,
+                send_paid_messages_stars: None,
                 is_self: false,
                 contact: false,
                 mutual_contact: false,

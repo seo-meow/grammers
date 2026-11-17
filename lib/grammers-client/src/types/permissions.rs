@@ -23,6 +23,8 @@ impl Permissions {
     pub(crate) fn new_full() -> Self {
         Self {
             raw: tl::types::ChatAdminRights {
+                manage_direct_messages: false,
+                manage_ranks: false,
                 change_info: true,
                 post_messages: true,
                 edit_messages: true,

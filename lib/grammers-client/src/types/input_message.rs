@@ -134,6 +134,8 @@ impl InputMessage {
     pub fn photo(mut self, file: Uploaded) -> Self {
         self.media = Some(
             (tl::types::InputMediaUploadedPhoto {
+                live_photo: false,
+                video: None,
                 spoiler: false,
                 file: file.raw,
                 stickers: None,

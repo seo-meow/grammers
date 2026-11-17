@@ -120,6 +120,7 @@ impl Chat {
             )),
             PackedType::Megagroup => Chat::Group(Group::from_raw(
                 tl::types::ChannelForbidden {
+                    monoforum: false,
                     id: packed.id,
                     broadcast: false,
                     megagroup: true,
@@ -131,6 +132,7 @@ impl Chat {
             )),
             PackedType::Broadcast | PackedType::Gigagroup => Chat::Channel(Channel::from_raw(
                 tl::types::ChannelForbidden {
+                    monoforum: false,
                     id: packed.id,
                     broadcast: true,
                     megagroup: false,

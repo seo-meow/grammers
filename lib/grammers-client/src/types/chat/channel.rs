@@ -46,6 +46,12 @@ impl Channel {
                     // TODO store until_date
                     Self {
                         raw: tl::types::Channel {
+                            autotranslation: false,
+                            broadcast_messages_allowed: false,
+                            monoforum: false,
+                            forum_tabs: false,
+                            send_paid_messages_stars: None,
+                            linked_monoforum_id: None,
                             creator: false,
                             left: false,
                             broadcast: channel.broadcast,
@@ -164,6 +170,8 @@ impl Channel {
         match &self.raw.admin_rights {
             Some(tl::enums::ChatAdminRights::Rights(rights)) => Some(rights),
             None if self.raw.creator => Some(&tl::types::ChatAdminRights {
+                manage_direct_messages: false,
+                manage_ranks: false,
                 add_admins: true,
                 other: true,
                 change_info: true,
