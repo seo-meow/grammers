@@ -471,7 +471,7 @@ impl Client {
     }
 }
 
-///  (layer 227): the login code is only sent after a purchase.
+/// `auth.sentCodePaymentRequired` (layer 227): the login code is only sent after a purchase.
 fn payment_required() -> InvocationError {
     InvocationError::Rpc(grammers_mtsender::RpcError {
         code: 400,

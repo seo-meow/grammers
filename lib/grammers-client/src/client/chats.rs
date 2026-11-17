@@ -848,7 +848,7 @@ impl Client {
                 caused_by: None,
             })
         })?;
-        // Since layer 227  returns
+        // Since layer 227 `channels.joinChannel` returns `messages.ChatInviteJoinResult`
         match self
             .invoke(&tl::functions::channels::JoinChannel { channel })
             .await?

@@ -548,7 +548,7 @@ impl Poll {
 
     /// Iterator over poll answer options
     pub fn iter_answers(&self) -> impl Iterator<Item = &tl::types::PollAnswer> {
-        //  (layer 227) is only sent to the server, never received
+        // `inputPollAnswer` (layer 227) is only sent to the server, never received
         self.raw.answers.iter().filter_map(|answer| match answer {
             tl::enums::PollAnswer::Answer(answer) => Some(answer),
             tl::enums::PollAnswer::InputPollAnswer(_) => None,
