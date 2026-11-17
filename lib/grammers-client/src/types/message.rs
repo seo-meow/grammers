@@ -353,6 +353,18 @@ impl Message {
         self.raw.fwd_from.clone()
     }
 
+    /// The chat or user a forwarded message comes from, when Telegram sent that peer along
+    /// with the message. `None` for a hidden sender (only `from_name` is known) or a peer
+    /// that is not in the response; no extra request is made.
+    pub fn forward_chat(&self) -> Option<types::Chat> {
+        match self.raw.fwd_from.as_ref()? {
+            tl::enums::MessageFwdHeader::Header(h) => h
+                .from_id
+                .as_ref()
+                .and_then(|peer| self.chats.get(peer).cloned()),
+        }
+    }
+
     /// If this message was sent @via some inline bot, return the bot's user identifier.
     pub fn via_bot_id(&self) -> Option<i64> {
         self.raw.via_bot_id
