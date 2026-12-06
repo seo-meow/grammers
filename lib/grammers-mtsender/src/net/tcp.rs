@@ -49,8 +49,9 @@ impl NetStream {
         };
 
         use hickory_resolver::{
-            AsyncResolver,
-            config::{ResolverConfig, ResolverOpts},
+            Resolver,
+            config::{GOOGLE, LookupIpStrategy, ResolverConfig, ResolverOpts},
+            net::{NetError, runtime::TokioRuntimeProvider},
         };
         use url::Host;
 
@@ -69,9 +70,25 @@ impl NetStream {
         let password = proxy.password().unwrap_or("");
         let socks_addr = match host {
             Host::Domain(domain) => {
-                let resolver =
-                    AsyncResolver::tokio(ResolverConfig::default(), ResolverOpts::default());
-                let response = resolver.lookup_ip(domain).await?;
+                // Keep the 0.24 defaults: Google name servers and IPv4 first.
+                let mut opts = ResolverOpts::default();
+                opts.ip_strategy = LookupIpStrategy::Ipv4thenIpv6;
+                let resolver = Resolver::builder_with_config(
+                    ResolverConfig::udp_and_tcp(&GOOGLE),
+                    TokioRuntimeProvider::default(),
+                )
+                .with_options(opts)
+                .build()
+                .map_err(io::Error::other)?;
+                let response = resolver.lookup_ip(domain).await.map_err(|err| {
+                    // 0.24's `From<ResolveError> for io::Error`: timeouts → TimedOut, rest → Other.
+                    let kind = if matches!(err, NetError::Timeout) {
+                        ErrorKind::TimedOut
+                    } else {
+                        ErrorKind::Other
+                    };
+                    io::Error::new(kind, err)
+                })?;
                 let socks_ip_addr = response.into_iter().next().ok_or(io::Error::new(
                     ErrorKind::NotFound,
                     format!("proxy host did not return any ip address: {}", domain),
