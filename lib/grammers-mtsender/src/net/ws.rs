@@ -18,7 +18,7 @@ pub type WriteHalf<'a> = tokio::io::WriteHalf<&'a mut WsIo>;
 pub struct NetStream(WsIo);
 
 impl NetStream {
-    pub(crate) fn split(&mut self) -> (ReadHalf, WriteHalf) {
+    pub(crate) fn split(&mut self) -> (ReadHalf<'_>, WriteHalf<'_>) {
         tokio::io::split(&mut self.0)
     }
 
