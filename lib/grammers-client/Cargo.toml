@@ -6,7 +6,6 @@ license = "MIT OR Apache-2.0"
 description = """
 A high level client to interact with Telegram's API.
 """
-homepage = "https://github.com/Lonami/grammers"
 documentation = "https://docs.rs/grammers-client"
 repository = "https://github.com/Lonami/grammers"
 keywords = ["mtproto", "telegram", "tl"]

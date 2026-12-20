@@ -6,7 +6,6 @@ license = "MIT OR Apache-2.0"
 description = """
 Different session storages for Telegram data.
 """
-homepage = "https://github.com/Lonami/grammers"
 documentation = "https://docs.rs/grammers-session"
 repository = "https://github.com/Lonami/grammers"
 keywords = ["telegram", "tl"]
